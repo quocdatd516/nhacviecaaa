@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<!-- saved from url=(0099)https://n-5ipqrot6kxwcvn6fhab3qycxrjzysv73uxw7o2q-0lu-script.googleusercontent.com/userCodeAppPanel -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><script src="./jsapi"></script><script>window.parent.maeExportApis_();</script>
+
+
+  <!--<base target="_top">--><base href="." target="_top">
+  <script src="./saved_resource"></script>
+  <link href="./all.min.css" rel="stylesheet">
+  <script src="./chart.js.tải xuống"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; background: #F3F4F6; }
+    .modal-active { display: flex !important; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #c7c7c7; border-radius: 3px; }
+
+    .multiselect-dropdown { position: relative; width: 100%; }
+    .multiselect-btn {
+      display: flex; justify-content: space-between; align-items: center;
+      width: 100%; padding: 0.5rem; border: 1px solid #e5e7eb;
+      border-radius: 0.25rem; background: white; cursor: pointer;
+    }
+    .multiselect-content {
+      display: none; position: absolute; z-index: 50; width: 100%;
+      max-height: 200px; overflow-y: auto; background: white;
+      border: 1px solid #e5e7eb; border-radius: 0.25rem;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-top: 4px;
+    }
+    .multiselect-content.show { display: block; }
+    .multiselect-item { padding: 8px 12px; display: flex; align-items: center; }
+    .multiselect-item:hover { background-color: #f3f4f6; }
+
+    #toast {
+      visibility: hidden; min-width: 250px; margin-left: -125px;
+      background-color: #333; color: #fff; text-align: center;
+      border-radius: 5px; padding: 16px; position: fixed; z-index: 999;
+      left: 50%; bottom: 30px; font-size: 15px;
+    }
+    #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+    @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+    @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.z-50{z-index:50}.m-4{margin:1rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mr-2{margin-right:0.5rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mr-1{margin-right:0.25rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-32{height:8rem}.h-4{height:1rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[520px\]{max-height:520px}.max-h-\[580px\]{max-height:580px}.max-h-\[75vh\]{max-height:75vh}.max-h-\[90vh\]{max-height:90vh}.min-h-\[560px\]{min-height:560px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-4{width:1rem}.w-52{width:13rem}.w-60{width:15rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-\[110px\]{min-width:110px}.max-w-\[1600px\]{max-width:1600px}.max-w-xl{max-width:36rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-x-1 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.25rem * var(--tw-space-x-reverse));margin-left:calc(0.25rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-gray-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(243 244 246 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-indigo-300{--tw-border-opacity:1;border-color:rgb(165 180 252 / var(--tw-border-opacity, 1))}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-indigo-700{--tw-gradient-from:#4338ca var(--tw-gradient-from-position);--tw-gradient-to:rgb(67 56 202 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-sky-600{--tw-gradient-to:#0284c7 var(--tw-gradient-to-position)}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.italic{font-style:italic}.tracking-wide{letter-spacing:0.025em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-indigo-100{--tw-text-opacity:1;color:rgb(224 231 255 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.last\:border-0:last-child{border-width:0px}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-100:hover{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-300:hover{--tw-bg-opacity:1;background-color:rgb(209 213 219 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-400:hover{--tw-bg-opacity:1;background-color:rgb(129 140 248 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-50:hover{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.hover\:bg-red-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}}@media (min-width: 768px){.md\:block{display:block}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-between{justify-content:space-between}}</style><style id="_goober"> .go1475592160{height:0;}.go1671063245{height:auto;}.go1888806478{display:flex;flex-wrap:wrap;flex-grow:1;}@media (min-width:600px){.go1888806478{flex-grow:initial;min-width:288px;}}.go167266335{background-color:#313131;font-size:0.875rem;line-height:1.43;letter-spacing:0.01071em;color:#fff;align-items:center;padding:6px 16px;border-radius:4px;box-shadow:0px 3px 5px -1px rgba(0,0,0,0.2),0px 6px 10px 0px rgba(0,0,0,0.14),0px 1px 18px 0px rgba(0,0,0,0.12);}.go3162094071{padding-left:20px;}.go3844575157{background-color:#313131;}.go1725278324{background-color:#43a047;}.go3651055292{background-color:#d32f2f;}.go4215275574{background-color:#ff9800;}.go1930647212{background-color:#2196f3;}.go946087465{display:flex;align-items:center;padding:8px 0;}.go703367398{display:flex;align-items:center;margin-left:auto;padding-left:16px;margin-right:-8px;}.go3963613292{width:100%;position:relative;transform:translateX(0);top:0;right:0;bottom:0;left:0;min-width:288px;}.go1141946668{box-sizing:border-box;display:flex;max-height:100%;position:fixed;z-index:1400;height:auto;width:auto;transition:top 300ms ease 0ms,right 300ms ease 0ms,bottom 300ms ease 0ms,left 300ms ease 0ms,max-width 300ms ease 0ms;pointer-events:none;max-width:calc(100% - 40px);}.go1141946668 .notistack-CollapseWrapper{padding:6px 0px;transition:padding 300ms ease 0ms;}@media (max-width:599.95px){.go1141946668{width:100%;max-width:calc(100% - 32px);}}.go3868796639 .notistack-CollapseWrapper{padding:2px 0px;}.go3118922589{top:14px;flex-direction:column;}.go1453831412{bottom:14px;flex-direction:column-reverse;}.go4027089540{left:20px;}@media (min-width:600px){.go4027089540{align-items:flex-start;}}@media (max-width:599.95px){.go4027089540{left:16px;}}.go2989568495{right:20px;}@media (min-width:600px){.go2989568495{align-items:flex-end;}}@media (max-width:599.95px){.go2989568495{right:16px;}}.go4034260886{left:50%;transform:translateX(-50%);}@media (min-width:600px){.go4034260886{align-items:center;}}</style><style data-id="immersive-translate-input-injected-css">.immersive-translate-input {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 2147483647;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.immersive-translate-attach-loading::after {
+  content: " ";
+
+  --loading-color: #f78fb6;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: block;
+  margin: 12px auto;
+  position: relative;
+  color: white;
+  left: -100px;
+  box-sizing: border-box;
+  animation: immersiveTranslateShadowRolling 1.5s linear infinite;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-2000%, -50%);
+  z-index: 100;
+}
+
+.immersive-translate-loading-spinner {
+  vertical-align: middle !important;
+  width: 10px !important;
+  height: 10px !important;
+  display: inline-block !important;
+  margin: 0 4px !important;
+  border: 2px rgba(221, 244, 255, 0.6) solid !important;
+  border-top: 2px rgba(0, 0, 0, 0.375) solid !important;
+  border-left: 2px rgba(0, 0, 0, 0.375) solid !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  -webkit-animation: immersive-translate-loading-animation 0.6s infinite linear !important;
+  animation: immersive-translate-loading-animation 0.6s infinite linear !important;
+}
+
+@-webkit-keyframes immersive-translate-loading-animation {
+  from {
+    -webkit-transform: rotate(0deg);
+  }
+
+  to {
+    -webkit-transform: rotate(359deg);
+  }
+}
+
+@keyframes immersive-translate-loading-animation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(359deg);
+  }
+}
+
+.immersive-translate-input-loading {
+  --loading-color: #f78fb6;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: block;
+  margin: 12px auto;
+  position: relative;
+  color: white;
+  left: -100px;
+  box-sizing: border-box;
+  animation: immersiveTranslateShadowRolling 1.5s linear infinite;
+}
+
+@keyframes immersiveTranslateShadowRolling {
+  0% {
+    box-shadow: 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0),
+      0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
+  }
+
+  12% {
+    box-shadow: 100px 0 var(--loading-color), 0px 0 rgba(255, 255, 255, 0),
+      0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
+  }
+
+  25% {
+    box-shadow: 110px 0 var(--loading-color), 100px 0 var(--loading-color),
+      0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
+  }
+
+  36% {
+    box-shadow: 120px 0 var(--loading-color), 110px 0 var(--loading-color),
+      100px 0 var(--loading-color), 0px 0 rgba(255, 255, 255, 0);
+  }
+
+  50% {
+    box-shadow: 130px 0 var(--loading-color), 120px 0 var(--loading-color),
+      110px 0 var(--loading-color), 100px 0 var(--loading-color);
+  }
+
+  62% {
+    box-shadow: 200px 0 rgba(255, 255, 255, 0), 130px 0 var(--loading-color),
+      120px 0 var(--loading-color), 110px 0 var(--loading-color);
+  }
+
+  75% {
+    box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0),
+      130px 0 var(--loading-color), 120px 0 var(--loading-color);
+  }
+
+  87% {
+    box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0),
+      200px 0 rgba(255, 255, 255, 0), 130px 0 var(--loading-color);
+  }
+
+  100% {
+    box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0),
+      200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0);
+  }
+}
+
+.immersive-translate-toast {
+  display: flex;
+  position: fixed;
+  z-index: 2147483647;
+  left: 0;
+  right: 0;
+  top: 1%;
+  width: fit-content;
+  padding: 12px 20px;
+  margin: auto;
+  overflow: auto;
+  background: #fef6f9;
+  box-shadow: 0px 4px 10px 0px rgba(0, 10, 30, 0.06);
+  font-size: 15px;
+  border-radius: 8px;
+  color: #333;
+}
+
+.immersive-translate-toast-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.immersive-translate-toast-hidden {
+  margin: 0 20px 0 72px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.immersive-translate-toast-close {
+  color: #666666;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+  .immersive-translate-toast {
+    top: 0;
+    padding: 12px 0px 0 10px;
+  }
+  .immersive-translate-toast-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .immersive-translate-toast-hidden {
+    margin: 10px auto;
+  }
+}
+
+.immersive-translate-dialog {
+  position: fixed;
+  z-index: 2147483647;
+  left: 0;
+  top: 0;
+  display: flex;
+  width: 300px;
+  flex-direction: column;
+  align-items: center;
+  font-size: 15px;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  height: fit-content;
+  border-radius: 20px;
+  background-color: #fff;
+}
+
+.immersive-translate-modal {
+  display: none;
+  position: fixed;
+  z-index: 2147483647;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgb(0, 0, 0);
+  background-color: rgba(0, 0, 0, 0.4);
+  font-size: 15px;
+}
+
+.immersive-translate-modal-content {
+  background-color: #fefefe;
+  margin: 10% auto;
+  padding: 40px 24px 24px;
+  border-radius: 12px;
+  width: 350px;
+  font-family: system-ui, -apple-system, "Segoe UI", "Roboto", "Ubuntu",
+    "Cantarell", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+  position: relative;
+}
+
+@media screen and (max-width: 768px) {
+  .immersive-translate-modal-content {
+    margin: 25% auto !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .immersive-translate-modal-content {
+    width: 80vw !important;
+    margin: 20vh auto !important;
+    padding: 20px 12px 12px !important;
+  }
+
+  .immersive-translate-modal-title {
+    font-size: 14px !important;
+  }
+
+  .immersive-translate-modal-body {
+    font-size: 13px !important;
+    max-height: 60vh !important;
+  }
+
+  .immersive-translate-btn {
+    font-size: 13px !important;
+    padding: 8px 16px !important;
+    margin: 0 4px !important;
+  }
+
+  .immersive-translate-modal-footer {
+    gap: 6px !important;
+    margin-top: 16px !important;
+  }
+}
+
+.immersive-translate-modal .immersive-translate-modal-content-in-input {
+  max-width: 500px;
+}
+.immersive-translate-modal-content-in-input .immersive-translate-modal-body {
+  text-align: left;
+  max-height: unset;
+}
+
+.immersive-translate-modal-title {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #333333;
+}
+
+.immersive-translate-modal-body {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 400;
+  color: #333333;
+  margin-top: 24px;
+  word-break: break-all;
+}
+
+@media screen and (max-width: 768px) {
+  .immersive-translate-modal-body {
+    max-height: 250px;
+    overflow-y: auto;
+  }
+}
+
+.immersive-translate-close {
+  color: #666666;
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.immersive-translate-close:hover,
+.immersive-translate-close:focus {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.immersive-translate-modal-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.immersive-translate-btn {
+  width: fit-content;
+  color: #fff;
+  background-color: #ea4c89;
+  border: none;
+  font-size: 14px;
+  margin: 0 8px;
+  padding: 9px 30px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.immersive-translate-btn-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.immersive-translate-btn:hover {
+  background-color: #f082ac;
+}
+.immersive-translate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.immersive-translate-btn:disabled:hover {
+  background-color: #ea4c89;
+}
+
+.immersive-translate-link-btn {
+  background-color: transparent;
+  color: #ea4c89;
+  border: none;
+  cursor: pointer;
+  height: 30px;
+  line-height: 30px;
+}
+
+.immersive-translate-cancel-btn {
+  /* gray color */
+  background-color: rgb(89, 107, 120);
+}
+
+.immersive-translate-cancel-btn:hover {
+  background-color: hsl(205, 20%, 32%);
+}
+
+.immersive-translate-action-btn {
+  background-color: transparent;
+  color: #ea4c89;
+  border: 1px solid #ea4c89;
+}
+
+.immersive-translate-btn svg {
+  margin-right: 5px;
+}
+
+.immersive-translate-link {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  text-decoration: none;
+  color: #ea4c89;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+}
+
+.immersive-translate-primary-link {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  text-decoration: none;
+  color: #ea4c89;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+}
+
+.immersive-translate-modal input[type="radio"] {
+  margin: 0 6px;
+  cursor: pointer;
+}
+
+.immersive-translate-modal label {
+  cursor: pointer;
+}
+
+.immersive-translate-close-action {
+  position: absolute;
+  top: 2px;
+  right: 0px;
+  cursor: pointer;
+}
+
+.imt-image-status {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 16px !important;
+}
+.imt-image-status img,
+.imt-image-status svg,
+.imt-img-loading {
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 0 8px 0 !important;
+  min-height: 28px !important;
+  min-width: 28px !important;
+  position: relative !important;
+}
+.imt-img-loading {
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAMAAACfWMssAAAAtFBMVEUAAAD////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////oK74hAAAAPHRSTlMABBMIDyQXHwyBfFdDMSw+OjXCb+5RG51IvV/k0rOqlGRM6KKMhdvNyZBz9MaupmxpWyj437iYd/yJVNZeuUC7AAACt0lEQVRIx53T2XKiUBCA4QYOiyCbiAsuuGBcYtxiYtT3f6/pbqoYHVFO5r+iivpo6DpAWYpqeoFfr9f90DsYAuRSWkFnPO50OgR9PwiCUFcl2GEcx+N/YBh6pvKaefHlUgZd1zVe0NbYcQjGBfzrPE8Xz8aF+71D8gG6DHFPpc4a7xFiCDuhaWgKgGIJQ3d5IMGDrpS4S5KgpIm+en9f6PlAhKby4JwEIxlYJV9h5k5nee9GoxHJ2IDSNB0dwdad1NAxDJ/uXDHYmebdk4PdbkS58CIVHdYSUHTYYRWOJblWSyu2lmy3KNFVJNBhxcuGW4YBVCbYGRZwIooipHsNqjM4FbgOQqQqSKQQU9V8xmi1QlgHqQQ6DDBvRUVCDirs+EzGDGOQTCATgtYTnbCVLgsVgRE0T1QE0qHCFAht2z6dLvJQs3Lo2FQoDxWNUiBhaP4eRgwNkI+dAjVOA/kUrIDwf3CG8NfNOE0eiFotSuo+rBiq8tD9oY4Qzc6YJw99hl1wzpQvD7ef2M8QgnOGJfJw+EltQc+oX2yn907QB22WZcvlUpd143dqQu+8pCJZuGE4xCuPXJqqcs5sNpsI93Rmzym1k4Npk+oD1SH3/a3LOK/JpUBpWfqNySxWzCfNCUITuDG5dtuphrUJ1myeIE9bIsPiKrfqTai5WZxbhtNphYx6GEIHihyGFTI69lje/rxajdh0s0msZ0zYxyPLhYCb1CyHm9Qsd2H37Y3lugVwL9kNh8Ot8cha6fUNQ8nuXi5z9/ExsAO4zQrb/ev1yrCB7lGyQzgYDGuxq1toDN/JGvN+HyWNHKB7zEoK+PX11e12G431erGYzwmytAWU56fkMHY5JJnDRR2eZji3AwtIcrEV8Cojat/BdQ7XOwGV1e1hDjGGjXbdArm8uJZtCH5MbcctVX8A1WpqumJHwckAAAAASUVORK5CYII=");
+  background-size: 28px 28px;
+  animation: image-loading-rotate 1s linear infinite !important;
+}
+
+.imt-image-status span {
+  color: var(--bg-2, #fff) !important;
+  font-size: 14px !important;
+  line-height: 14px !important;
+  font-weight: 500 !important;
+  font-family: "PingFang SC", Arial, sans-serif !important;
+}
+
+.imt-primary-button {
+  display: flex;
+  padding: 12px 80px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: #ea4c89;
+  color: #fff;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px;
+  border: none;
+  cursor: pointer;
+}
+
+.imt-retry-text {
+  color: #999;
+  text-align: center;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 21px;
+  cursor: pointer;
+}
+
+.imt-action-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.imt-modal-content-text {
+  text-align: left;
+  color: #333;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+@keyframes image-loading-rotate {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.imt-linear-gradient-text {
+  background: linear-gradient(90deg, #00a6ff 0%, #c369ff 52.4%, #ff4590 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.imt-flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imt-linear-black-btn {
+  border-radius: 50px;
+  background: linear-gradient(66deg, #222 19%, #696969 94.25%);
+  height: 48px;
+  width: 100%;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  justify-content: center;
+}
+</style></head>
+<body class="text-gray-800 bg-gray-100 min-h-screen">
+
+  
+  <nav class="bg-gradient-to-r from-indigo-700 to-sky-600 text-white shadow-lg sticky top-0 z-50">
+    <div class="w-full max-w-[1600px] mx-auto px-6 py-3 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-landmark text-2xl"></i>
+        <div>
+          <p id="orgNameLabel" class="text-[11px] font-semibold uppercase tracking-wide text-indigo-100">UBKT ĐẢNG ỦY XÃ SƠN THỦY</p>
+          <h1 id="mainTitleLabel" class="text-xl font-bold">NHẮC HẠN VĂN BẢN</h1>
+          <p class="text-xs text-indigo-100">Hệ thống nhắc việc nội bộ</p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="exportExcel()" class="bg-emerald-500 hover:bg-emerald-600 px-3 py-2 rounded text-sm font-bold flex items-center shadow">
+          <i class="fa-solid fa-file-excel mr-2"></i> Xuất Excel
+        </button>
+        <button id="btnScan" onclick="scanEmail()" class="bg-indigo-500 hover:bg-indigo-400 border border-indigo-300 px-3 py-2 rounded text-sm font-bold flex items-center shadow">
+          <i class="fa-solid fa-paper-plane mr-2"></i> Gửi mail nhắc
+        </button>
+        <button onclick="openModal()" class="bg-white text-indigo-600 hover:bg-gray-100 px-4 py-2 rounded text-sm font-bold flex items-center shadow">
+          <i class="fa-solid fa-plus mr-2"></i> Thêm việc
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  
+  <div class="w-full max-w-[1600px] mx-auto px-6 py-6 flex gap-4">
+    
+    <aside class="hidden md:block w-60 shrink-0">
+      <div class="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden h-full flex flex-col">
+        <div class="px-4 py-4 border-b flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-indigo-100 flex items-center justify-center">
+            <i class="fa-solid fa-file-signature text-indigo-600"></i>
+          </div>
+          <div>
+            <p class="text-xs text-gray-400 uppercase font-semibold">HỆ THỐNG</p>
+            <p id="sideTitleLabel" class="text-sm font-bold text-gray-800">NHẮC HẠN VĂN BẢN</p>
+          </div>
+        </div>
+        <nav class="p-2 text-sm flex-1">
+          <button id="navTasks" onclick="switchView(&#39;tasks&#39;)" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg mb-1 bg-indigo-50 text-indigo-600 font-semibold">
+            <i class="fa-solid fa-list-check text-xs"></i> Danh sách công việc
+          </button>
+          <button id="navCalendar" onclick="switchView(&#39;calendar&#39;)" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-600 mb-1">
+            <i class="fa-solid fa-calendar-days text-xs"></i> Lịch công tác
+          </button>
+          <button id="navReport" onclick="switchView(&#39;report&#39;)" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-600 mb-1">
+            <i class="fa-solid fa-chart-column text-xs"></i> Báo cáo thống kê
+          </button>
+          <button id="navConfig" onclick="switchView(&#39;config&#39;)" class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-50 text-gray-600">
+            <i class="fa-solid fa-gear text-xs"></i> Cấu hình hệ thống
+          </button>
+        </nav>
+        <div class="px-4 py-3 border-t text-xs text-gray-400">
+          <span id="sideOrgLabel">MTTQ VN XÃ HUY GIÁP TỈNH CAO BẰNG</span><br>Hệ thống nhắc hạn văn bản
+        </div>
+      </div>
+    </aside>
+
+    
+    <div class="flex-1 space-y-6">
+      
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-gray-800">Quản lý công việc / Nhắc hạn văn bản</h2>
+          <p id="todayLabel" class="text-xs text-gray-500">Hôm nay: Chủ Nhật, 30 tháng 11, 2025</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-gray-500">
+          <i class="fa-solid fa-bell text-base text-amber-400"></i>
+          <span>Việc gần hết hạn màu vàng, quá hạn màu đỏ.</span>
+        </div>
+      </div>
+
+      
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+        <div class="bg-white p-4 rounded-lg shadow border border-gray-200 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
+            <i class="fa-solid fa-layer-group text-blue-500"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-gray-500 uppercase">Tổng số công việc</p>
+            <p id="statTotal" class="text-2xl font-bold text-gray-800">5</p>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow border border-gray-200 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-sky-50 flex items-center justify-center">
+            <i class="fa-solid fa-spinner text-sky-500"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-gray-500 uppercase">Đang xử lý</p>
+            <p id="statDoing" class="text-2xl font-bold text-sky-600">0</p>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow border border-gray-200 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center">
+            <i class="fa-solid fa-circle-exclamation text-rose-500"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-gray-500 uppercase">Quá hạn</p>
+            <p id="statPending" class="text-2xl font-bold text-rose-600">0</p>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow border border-gray-200 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center">
+            <i class="fa-solid fa-check-circle text-emerald-500"></i>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-gray-500 uppercase">Hoàn thành</p>
+            <p id="statDone" class="text-2xl font-bold text-emerald-600">5</p>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="viewTasks" class="space-y-4">
+        
+        <div class="bg-white p-4 rounded-lg shadow border border-gray-200 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-filter text-indigo-600"></i>
+              <h3 class="font-bold text-gray-700 text-sm">Bộ lọc &amp; Tìm kiếm</h3>
+            </div>
+            <div class="text-xs text-gray-400">
+              Lọc theo tên việc, số VB, cơ quan, người nhận, trạng thái, khoảng thời gian…
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+            <div>
+              <label class="text-xs font-bold text-gray-500">Từ khóa</label>
+              <input type="text" id="filterKeyword" placeholder="Tên việc / số VB / cơ quan / người nhận..." class="w-full mt-1 p-2 border rounded text-sm outline-none">
+            </div>
+            <div>
+              <label class="text-xs font-bold text-gray-500">Từ ngày</label>
+              <input type="date" id="filterStart" class="w-full mt-1 p-2 border rounded text-sm outline-none">
+            </div>
+            <div>
+              <label class="text-xs font-bold text-gray-500">Đến ngày</label>
+              <input type="date" id="filterEnd" class="w-full mt-1 p-2 border rounded text-sm outline-none">
+            </div>
+            <div>
+              <label class="text-xs font-bold text-gray-500">Nhân viên</label>
+              <select id="filterAssignee" class="w-full mt-1 p-2 border rounded text-sm bg-white outline-none"><option value="ALL">-- Tất cả nhân viên --</option><option value="NGUYỄN VĂN A">NGUYỄN VĂN A</option><option value="Nguyễn Văn B">Nguyễn Văn B</option><option value="nguyễn văn C">nguyễn văn C</option></select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-gray-500">Trạng thái</label>
+              <select id="filterStatus" class="w-full mt-1 p-2 border rounded text-sm bg-white outline-none">
+                <option value="ALL">-- Tất cả --</option>
+                <option value="DOING">Đang xử lý</option>
+                <option value="DONE">Hoàn thành</option>
+                <option value="LATE">Quá hạn</option>
+                <option value="URGENT">Gần hết hạn (≤2 ngày)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2">
+            <button onclick="applyFilter()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded text-sm font-bold shadow">
+              Lọc
+            </button>
+            <button onclick="resetFilter()" class="bg-gray-200 hover:bg-gray-300 text-gray-600 px-3 py-2 rounded text-sm font-bold shadow" title="Xóa bộ lọc">
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+          </div>
+        </div>
+
+        
+        <div class="bg-white rounded-lg shadow overflow-hidden min-h-[560px] flex flex-col">
+          <div class="flex-1 max-h-[75vh] overflow-y-auto custom-scroll">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-gray-100">
+                <tr>
+                  <th class="p-3 text-xs font-bold text-gray-500 w-12 text-center">STT</th>
+                  <th class="p-3 text-xs font-bold text-gray-500">SỐ VB</th>
+                  <th class="p-3 text-xs font-bold text-gray-500">CƠ QUAN</th>
+                  <th class="p-3 text-xs font-bold text-gray-500">CÔNG VIỆC</th>
+                  <th class="p-3 text-xs font-bold text-gray-500">NGƯỜI PHỤ TRÁCH</th>
+                  <th class="p-3 text-xs font-bold text-gray-500">HẠN XỬ LÝ</th>
+                  <th class="p-3 text-xs font-bold text-gray-500 text-center">TRẠNG THÁI</th>
+                  <th class="p-3 text-xs font-bold text-gray-500 text-right w-52">THAO TÁC</th>
+                </tr>
+              </thead>
+              <tbody id="list" class="divide-y divide-gray-100">
+          <tr class="hover:bg-gray-50 border-b last:border-0">
+            <td class="p-3 text-center text-sm text-gray-500">1</td>
+            <td class="p-3 text-sm text-gray-700">123</td>
+            <td class="p-3 text-sm text-gray-700">cong an</td>
+            <td class="p-3 font-medium text-gray-900">ke hoach truc</td>
+            <td class="p-3 text-sm text-gray-500">
+              <div class="font-bold text-gray-700">nguyễn văn C</div>
+              <div class="text-xs text-blue-600">c@gmail</div>
+              <div class="text-xs text-gray-400 mt-1 truncate max-w-xs" title="a@gmail.com">
+               <i class="fa-solid fa-copy mr-1"></i>CC: a@gmail.com
+             </div>
+            </td>
+            <td class="p-3 text-sm text-gray-500">2025-10-28</td>
+            <td class="p-3 text-center">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
+                Hoàn thành
+              </span>
+            </td>
+            <td class="p-3 text-right space-x-1">
+              
+              <button onclick="editItem(&#39;1764431360877&#39;)" class="text-indigo-600 hover:bg-indigo-100 p-2 rounded transition" title="Sửa">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              
+              <button onclick="delTask(&#39;1764431360877&#39;)" class="text-red-500 hover:bg-red-100 p-2 rounded transition" title="Xóa">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+          <tr class="hover:bg-gray-50 border-b last:border-0">
+            <td class="p-3 text-center text-sm text-gray-500">2</td>
+            <td class="p-3 text-sm text-gray-700">123</td>
+            <td class="p-3 text-sm text-gray-700">tỉnh</td>
+            <td class="p-3 font-medium text-gray-900">1</td>
+            <td class="p-3 text-sm text-gray-500">
+              <div class="font-bold text-gray-700">Nguyễn Văn B</div>
+              <div class="text-xs text-blue-600">b@gmail</div>
+              <div class="text-xs text-gray-400 mt-1 truncate max-w-xs" title="b@gmail">
+               <i class="fa-solid fa-copy mr-1"></i>CC: b@gmail
+             </div>
+            </td>
+            <td class="p-3 text-sm text-gray-500">2025-11-30</td>
+            <td class="p-3 text-center">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
+                Hoàn thành
+              </span>
+            </td>
+            <td class="p-3 text-right space-x-1">
+              
+              <button onclick="editItem(&#39;1764410932568&#39;)" class="text-indigo-600 hover:bg-indigo-100 p-2 rounded transition" title="Sửa">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              
+              <button onclick="delTask(&#39;1764410932568&#39;)" class="text-red-500 hover:bg-red-100 p-2 rounded transition" title="Xóa">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+          <tr class="hover:bg-gray-50 border-b last:border-0">
+            <td class="p-3 text-center text-sm text-gray-500">3</td>
+            <td class="p-3 text-sm text-gray-700">654</td>
+            <td class="p-3 text-sm text-gray-700">sở NNMT</td>
+            <td class="p-3 font-medium text-gray-900">Kh cchc</td>
+            <td class="p-3 text-sm text-gray-500">
+              <div class="font-bold text-gray-700">Nguyễn Văn B</div>
+              <div class="text-xs text-blue-600">b@gmail</div>
+              
+            </td>
+            <td class="p-3 text-sm text-gray-500">2025-12-02</td>
+            <td class="p-3 text-center">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
+                Hoàn thành
+              </span>
+            </td>
+            <td class="p-3 text-right space-x-1">
+              
+              <button onclick="editItem(&#39;1764411117402&#39;)" class="text-indigo-600 hover:bg-indigo-100 p-2 rounded transition" title="Sửa">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              
+              <button onclick="delTask(&#39;1764411117402&#39;)" class="text-red-500 hover:bg-red-100 p-2 rounded transition" title="Xóa">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+          <tr class="hover:bg-gray-50 border-b last:border-0">
+            <td class="p-3 text-center text-sm text-gray-500">4</td>
+            <td class="p-3 text-sm text-gray-700">379/CV-VP</td>
+            <td class="p-3 text-sm text-gray-700">Văn phòng xã a</td>
+            <td class="p-3 font-medium text-gray-900">Họp giao ban tháng 11</td>
+            <td class="p-3 text-sm text-gray-500">
+              <div class="font-bold text-gray-700">NGUYỄN VĂN A</div>
+              <div class="text-xs text-blue-600">a@gmail.com</div>
+              <div class="text-xs text-gray-400 mt-1 truncate max-w-xs" title="b@gmail">
+               <i class="fa-solid fa-copy mr-1"></i>CC: b@gmail
+             </div>
+            </td>
+            <td class="p-3 text-sm text-gray-500">2025-12-05</td>
+            <td class="p-3 text-center">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
+                Hoàn thành
+              </span>
+            </td>
+            <td class="p-3 text-right space-x-1">
+              
+              <button onclick="editItem(&#39;1764493553211&#39;)" class="text-indigo-600 hover:bg-indigo-100 p-2 rounded transition" title="Sửa">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              
+              <button onclick="delTask(&#39;1764493553211&#39;)" class="text-red-500 hover:bg-red-100 p-2 rounded transition" title="Xóa">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+          <tr class="hover:bg-gray-50 border-b last:border-0">
+            <td class="p-3 text-center text-sm text-gray-500">5</td>
+            <td class="p-3 text-sm text-gray-700">456</td>
+            <td class="p-3 text-sm text-gray-700">sở khcn</td>
+            <td class="p-3 font-medium text-gray-900">nhiệm vụ 2</td>
+            <td class="p-3 text-sm text-gray-500">
+              <div class="font-bold text-gray-700">nguyễn văn C</div>
+              <div class="text-xs text-blue-600">c@gmail</div>
+              
+            </td>
+            <td class="p-3 text-sm text-gray-500">2025-12-07</td>
+            <td class="p-3 text-center">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">
+                Hoàn thành
+              </span>
+            </td>
+            <td class="p-3 text-right space-x-1">
+              
+              <button onclick="editItem(&#39;1764411090070&#39;)" class="text-indigo-600 hover:bg-indigo-100 p-2 rounded transition" title="Sửa">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              
+              <button onclick="delTask(&#39;1764411090070&#39;)" class="text-red-500 hover:bg-red-100 p-2 rounded transition" title="Xóa">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="viewCalendar" class="space-y-4 hidden">
+        <div class="bg-white p-4 rounded-lg shadow border border-gray-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-calendar-days text-indigo-600"></i>
+            <div>
+              <h3 class="font-bold text-gray-700 text-sm">Lịch công tác theo hạn xử lý</h3>
+              <p class="text-xs text-gray-400">Nhóm công việc theo ngày trong tháng.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-sm">
+            <button onclick="changeMonth(-1)" class="px-2 py-1 rounded border border-gray-200 hover:bg-gray-100">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <span id="calendarMonthLabel" class="font-semibold text-gray-700 min-w-[110px] text-center">Tháng 11/2025</span>
+            <button onclick="changeMonth(1)" class="px-2 py-1 rounded border border-gray-200 hover:bg-gray-100">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow border border-gray-200">
+          <div id="calendarList" class="divide-y divide-gray-100 max-h-[520px] overflow-y-auto custom-scroll">
+          <div class="p-4 border-b border-gray-100 last:border-0">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center">
+                <span class="text-sm font-bold text-indigo-700">30</span>
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-gray-500 uppercase">Ngày</div>
+                <div class="text-sm font-bold text-gray-800">CN, 30/11/2025</div>
+                <div class="text-[11px] text-gray-400">1 công việc</div>
+              </div>
+            </div>
+            <div class="space-y-2">
+            <div class="border border-gray-100 rounded-lg px-3 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <div class="font-semibold text-gray-800 text-sm">1</div>
+                <div class="text-xs text-gray-500">
+                  Số VB: <span class="font-medium text-gray-700">123</span> · 
+                  Cơ quan: <span class="font-medium text-gray-700">tỉnh</span>
+                </div>
+                <div class="text-xs text-gray-500 mt-1">
+                  Người phụ trách: <span class="font-medium text-gray-800">Nguyễn Văn B</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">
+                  Hoàn thành
+                </span>
+                <button onclick="editItem(&#39;1764410932568&#39;)" class="text-indigo-600 hover:bg-indigo-50 px-2 py-1 rounded text-xs">
+                  <i class="fa-solid fa-pen"></i> Sửa
+                </button>
+              </div>
+            </div></div></div></div>
+        </div>
+      </div>
+
+      
+      <div id="viewReport" class="space-y-4 hidden">
+        <div class="bg-white p-4 rounded-lg shadow border border-gray-200">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-chart-pie text-indigo-600"></i>
+              <div>
+                <h3 class="font-bold text-gray-700 text-sm">Báo cáo thống kê</h3>
+                <p class="text-xs text-gray-400">Biểu đồ tình trạng công việc, lọc theo nhân viên / phòng.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-semibold text-gray-600">Phạm vi:</span>
+              <select id="reportScope" class="border rounded px-2 py-1 text-xs bg-white outline-none">
+                <option value="ALL">Toàn bộ hệ thống</option>
+                <option value="ASSIGNEE">Theo nhân viên</option>
+                <option value="DEPT">Theo phòng (chức vụ)</option>
+              </select>
+              <select id="reportFilter" class="border rounded px-2 py-1 text-xs bg-white outline-none hidden"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+            <div class="bg-gray-50 rounded-lg px-3 py-2">
+              <p class="text-[11px] font-bold text-gray-500 uppercase">Tổng công việc</p>
+              <p id="reportTotalTasks" class="text-xl font-bold text-gray-800">5</p>
+            </div>
+            <div class="bg-gray-50 rounded-lg px-3 py-2">
+              <p class="text-[11px] font-bold text-gray-500 uppercase">Hoàn thành</p>
+              <p id="reportDone" class="text-xl font-bold text-emerald-600">5</p>
+            </div>
+            <div class="bg-gray-50 rounded-lg px-3 py-2">
+              <p class="text-[11px] font-bold text-gray-500 uppercase">Quá hạn + Gần hết hạn</p>
+              <p id="reportWarning" class="text-xl font-bold text-rose-600">0</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg border border-gray-100 p-3">
+            
+            <canvas id="statusChart" class="w-full h-32" style="display: block; box-sizing: border-box; height: 0px; width: 0px;" height="0" width="0"></canvas>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="viewConfig" class="space-y-4 hidden">
+        <div class="bg-white p-4 rounded-lg shadow border border-gray-200 max-h-[580px] overflow-y-auto custom-scroll">
+          <div class="flex items-center gap-2 mb-4">
+            <i class="fa-solid fa-gear text-indigo-600"></i>
+            <div>
+              <h3 class="font-bold text-gray-700 text-sm">Cấu hình hệ thống</h3>
+              <p class="text-xs text-gray-400">Thiết lập thông tin đơn vị và chế độ nhắc việc.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs font-bold text-gray-500">Tên đơn vị</label>
+              <input id="cfgOrgName" type="text" class="w-full mt-1 p-2 border rounded text-sm outline-none" placeholder="VD: UBND XÃ A">
+            </div>
+            <div>
+              <label class="text-xs font-bold text-gray-500">Tiêu đề hệ thống</label>
+              <input id="cfgSystemTitle" type="text" class="w-full mt-1 p-2 border rounded text-sm outline-none" placeholder="VD: NHẮC HẠN VĂN BẢN">
+            </div>
+            <div>
+              <label class="text-xs font-bold text-gray-500">Số ngày nhắc trước hạn</label>
+              <input id="cfgRemindDays" type="number" min="1" class="w-full mt-1 p-2 border rounded text-sm outline-none">
+              <p class="text-[11px] text-gray-400 mt-1">Ví dụ: 2 ngày trước hạn sẽ gửi email nhắc.</p>
+            </div>
+            <div class="flex items-center gap-2 mt-5">
+              <input id="cfgAutoEmail" type="checkbox" class="w-4 h-4 text-indigo-600 border-gray-300 rounded">
+              <label for="cfgAutoEmail" class="text-sm text-gray-700">Bật chế độ gửi email nhắc việc</label>
+            </div>
+          </div>
+
+          <div class="mt-6 flex justify-end gap-2">
+            <button onclick="loadConfig()" class="px-4 py-2 text-gray-500 hover:bg-gray-100 rounded text-sm font-semibold">Hoàn tác</button>
+            <button onclick="saveConfigClick()" class="px-6 py-2 bg-indigo-600 text-white font-bold rounded text-sm hover:bg-indigo-700 shadow">
+              Lưu cấu hình
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <div id="modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-xl p-6 m-4 max-h-[90vh] overflow-y-auto custom-scroll">
+      <h3 id="modalTitle" class="text-xl font-bold mb-4 text-gray-800">Thông tin công việc</h3>
+      <input type="hidden" id="inpId">
+
+      <div class="space-y-4">
+        <div>
+          <label class="text-xs font-bold text-gray-500">Tên công việc (*)</label>
+          <input id="inpName" type="text" class="w-full mt-1 p-2 border rounded focus:ring-2 focus:ring-indigo-500 outline-none">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-bold text-gray-500">Số văn bản</label>
+            <input id="inpSoVB" type="text" class="w-full mt-1 p-2 border rounded outline-none">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-gray-500">Cơ quan ban hành</label>
+            <input id="inpCoQuan" type="text" class="w-full mt-1 p-2 border rounded outline-none">
+          </div>
+        </div>
+
+        <div class="p-3 bg-blue-50 rounded border border-blue-100">
+          <label class="text-xs font-bold text-blue-700 uppercase">1. Người chịu trách nhiệm (*)</label>
+          <select id="inpSelectEmp" onchange="autoFillInfo()" class="w-full mt-2 p-2 border rounded bg-white outline-none focus:ring-2 focus:ring-indigo-500 text-gray-700"><option value="">-- Chọn người làm --</option><option value="NGUYỄN VĂN A" data-email="a@gmail.com" data-phone="0985644181">NGUYỄN VĂN A - Trưởng phong</option><option value="Nguyễn Văn B" data-email="b@gmail" data-phone="">Nguyễn Văn B - Phó phòng</option><option value="nguyễn văn C" data-email="c@gmail" data-phone="">nguyễn văn C - Nhân viên</option></select>
+          <input type="hidden" id="inpPhone">
+          <input id="inpEmail" type="email" readonly="" class="w-full mt-2 p-2 border rounded bg-gray-200 text-gray-500 text-sm outline-none">
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-gray-500">Hạn chót (*)</label>
+          <input id="inpDeadline" type="date" class="w-full mt-1 p-2 border rounded outline-none">
+        </div>
+
+        <div class="p-3 bg-gray-50 rounded border border-gray-200">
+          <label class="text-xs font-bold text-gray-600 uppercase mb-2 block">2. Gửi kèm (CC):</label>
+          <div class="multiselect-dropdown">
+            <div class="multiselect-btn" onclick="toggleCCMenu()">
+              <span id="ccLabel" class="text-sm text-gray-500 italic">-- Chọn người để CC --</span>
+              <i class="fa-solid fa-chevron-down text-gray-400 text-xs"></i>
+            </div>
+            <div id="ccDropdownContent" class="multiselect-content custom-scroll"><div class="multiselect-item">
+          <input type="checkbox" id="cc_cb_0" value="a@gmail.com" data-name="NGUYỄN VĂN A" class="w-4 h-4 text-indigo-600 rounded border-gray-300 cc-checkbox mr-2" onchange="updateCCLabel()">
+          <label for="cc_cb_0" class="text-sm text-gray-700 cursor-pointer w-full select-none">
+            <span class="font-semibold">NGUYỄN VĂN A</span>
+            <span class="text-xs text-gray-400">(Trưởng phong)</span>
+          </label>
+        </div><div class="multiselect-item">
+          <input type="checkbox" id="cc_cb_1" value="b@gmail" data-name="Nguyễn Văn B" class="w-4 h-4 text-indigo-600 rounded border-gray-300 cc-checkbox mr-2" onchange="updateCCLabel()">
+          <label for="cc_cb_1" class="text-sm text-gray-700 cursor-pointer w-full select-none">
+            <span class="font-semibold">Nguyễn Văn B</span>
+            <span class="text-xs text-gray-400">(Phó phòng)</span>
+          </label>
+        </div><div class="multiselect-item">
+          <input type="checkbox" id="cc_cb_2" value="c@gmail" data-name="nguyễn văn C" class="w-4 h-4 text-indigo-600 rounded border-gray-300 cc-checkbox mr-2" onchange="updateCCLabel()">
+          <label for="cc_cb_2" class="text-sm text-gray-700 cursor-pointer w-full select-none">
+            <span class="font-semibold">nguyễn văn C</span>
+            <span class="text-xs text-gray-400">(Nhân viên)</span>
+          </label>
+        </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-3">
+        <button onclick="toggleModal(false)" class="px-4 py-2 text-gray-500 hover:bg-gray-100 rounded font-semibold">Hủy</button>
+        <button onclick="saveTask()" class="px-6 py-2 bg-indigo-600 text-white font-bold rounded hover:bg-indigo-700 shadow">
+          Lưu lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="toast">✅ Đã copy! Hãy ấn Ctrl+V vào Zalo.</div>
+
+  
+  <script>
+    let globalTasks = [];
+    let globalEmployees = [];
+    let currentFilteredTasks = [];
+    let calendarMonth, calendarYear;
+    let empMap = {};
+    let statusChart = null;
+    let reportData = { tasks: [] };
+
+    window.onload = function() {
+      renderToday();
+      switchView('tasks');
+      loadConfig();
+      loadData();
+    };
+
+    function renderToday() {
+      const el = document.getElementById('todayLabel');
+      if (!el) return;
+      const today = new Date();
+      const formatter = new Intl.DateTimeFormat('vi-VN', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+      el.textContent = 'Hôm nay: ' + formatter.format(today);
+      calendarMonth = today.getMonth();
+      calendarYear = today.getFullYear();
+    }
+
+    
+    function loadConfig() {
+      google.script.run.withSuccessHandler(applyConfigUI).withFailureHandler(function(){}).getConfig();
+    }
+
+    function applyConfigUI(cfg) {
+      cfg = cfg || {};
+      const org = cfg.orgName || 'UBND XÃ A';
+      const title = cfg.systemTitle || 'NHẮC HẠN VĂN BẢN';
+
+      document.getElementById('orgNameLabel').textContent = org;
+      document.getElementById('mainTitleLabel').textContent = title;
+      document.getElementById('sideOrgLabel').textContent = org;
+      document.getElementById('sideTitleLabel').textContent = title;
+
+      document.getElementById('cfgOrgName').value = org;
+      document.getElementById('cfgSystemTitle').value = title;
+      document.getElementById('cfgRemindDays').value = cfg.remindDays || 2;
+      document.getElementById('cfgAutoEmail').checked = cfg.autoEmail !== false;
+    }
+
+    function saveConfigClick() {
+      const cfg = {
+        orgName: document.getElementById('cfgOrgName').value.trim(),
+        systemTitle: document.getElementById('cfgSystemTitle').value.trim(),
+        remindDays: parseInt(document.getElementById('cfgRemindDays').value, 10) || 2,
+        autoEmail: document.getElementById('cfgAutoEmail').checked
+      };
+      google.script.run.withSuccessHandler(function(newCfg){
+        applyConfigUI(newCfg);
+        alert('Đã lưu cấu hình.');
+      }).withFailureHandler(function(e){
+        alert('Lỗi lưu cấu hình: ' + e);
+      }).saveConfig(cfg);
+    }
+
+    
+    function loadData() {
+      google.script.run.withSuccessHandler(renderTasks)
+        .withFailureHandler(function(e){
+          document.getElementById('list').innerHTML =
+            '<tr><td colspan="8" class="text-center p-8 text-red-500">Lỗi tải việc: ' + e + '</td></tr>';
+        }).getTasks();
+
+      google.script.run.withSuccessHandler(renderEmployees)
+        .withFailureHandler(function(e){ alert('Lỗi tải nhân viên: ' + e); })
+        .getEmployees();
+    }
+
+    function renderEmployees(emps) {
+      globalEmployees = emps || [];
+      empMap = {};
+      const select = document.getElementById('inpSelectEmp');
+      const filterSelect = document.getElementById('filterAssignee');
+      const ccContent = document.getElementById('ccDropdownContent');
+
+      select.innerHTML = '<option value="">-- Chọn người làm --</option>';
+      filterSelect.innerHTML = '<option value="ALL">-- Tất cả nhân viên --</option>';
+      ccContent.innerHTML = '';
+
+      if (!emps || emps.length === 0) return;
+
+      emps.forEach((emp, index) => {
+        empMap[emp[0]] = { dept: emp[1] || '' };
+
+        const opt = document.createElement('option');
+        opt.value = emp[0];
+        opt.textContent = emp[0] + ' - ' + emp[1];
+        opt.dataset.email = emp[2];
+        opt.dataset.phone = emp[3] || '';
+        select.appendChild(opt);
+
+        const optFilter = document.createElement('option');
+        optFilter.value = emp[0];
+        optFilter.textContent = emp[0];
+        filterSelect.appendChild(optFilter);
+
+        const item = document.createElement('div');
+        item.className = 'multiselect-item';
+        item.innerHTML = `
+          <input type="checkbox" id="cc_cb_${index}" value="${emp[2]}" data-name="${emp[0]}"
+                 class="w-4 h-4 text-indigo-600 rounded border-gray-300 cc-checkbox mr-2"
+                 onchange="updateCCLabel()">
+          <label for="cc_cb_${index}" class="text-sm text-gray-700 cursor-pointer w-full select-none">
+            <span class="font-semibold">${emp[0]}</span>
+            <span class="text-xs text-gray-400">(${emp[1]})</span>
+          </label>
+        `;
+        ccContent.appendChild(item);
+      });
+
+      renderReport(globalTasks);
+    }
+
+    function renderTasks(data) {
+      globalTasks = data || [];
+      currentFilteredTasks = globalTasks;
+      renderTableUI(globalTasks);
+      renderCalendar(globalTasks);
+      renderReport(globalTasks);
+    }
+
+    // ========== SORT PRIORITY ==========
+    function sortTasks(tasks) {
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      const msPerDay = 1000 * 60 * 60 * 24;
+
+      function rank(t) {
+        const d = t.deadline ? new Date(t.deadline) : null;
+        if (d) d.setHours(0,0,0,0);
+        const days = d ? Math.ceil((d - today) / msPerDay) : null;
+
+        let group;
+        if (t.status === 'Đã xong') group = 3;
+        else if (days !== null && days < 0) group = 0;
+        else if (days !== null && days <= 2) group = 1;
+        else group = 2;
+
+        const time = d ? d.getTime() : 9999999999999;
+        return { group, time };
+      }
+
+      return (tasks || []).slice().sort((a, b) => {
+        const ra = rank(a), rb = rank(b);
+        if (ra.group !== rb.group) return ra.group - rb.group;
+        if (ra.time !== rb.time) return ra.time - rb.time;
+        return (a.name || '').localeCompare(b.name || '');
+      });
+    }
+
+    
+    function renderTableUI(data) {
+      const sorted = sortTasks(data || []);
+      currentFilteredTasks = sorted;
+
+      const list = document.getElementById('list');
+      let html = '';
+      let doing = 0, pending = 0, done = 0;
+      const today = new Date();
+      today.setHours(0,0,0,0);
+
+      if (!sorted || sorted.length === 0) {
+        list.innerHTML = '<tr><td colspan="8" class="text-center p-8 text-gray-400">Chưa có công việc nào</td></tr>';
+        updateStats(0,0,0,0);
+        return;
+      }
+
+      sorted.forEach((t, idx) => {
+        const d = t.deadline ? new Date(t.deadline) : null;
+        if (d) d.setHours(0,0,0,0);
+        const days = d ? Math.ceil((d - today)/(1000*60*60*24)) : null;
+
+        let badgeClass = '', statusText = '';
+        if (t.status === 'Đã xong') {
+          done++;
+          badgeClass = 'bg-emerald-100 text-emerald-700';
+          statusText = 'Hoàn thành';
+        } else {
+          if (days !== null && days < 0) {
+            pending++;
+            badgeClass = 'bg-rose-100 text-rose-700';
+            statusText = 'Quá hạn';
+          } else {
+            doing++;
+            if (days !== null && days <= 2) {
+              badgeClass = 'bg-amber-100 text-amber-700';
+              statusText = `Gần hết hạn (${days} ngày)`;
+            } else {
+              badgeClass = 'bg-sky-100 text-sky-700';
+              statusText = 'Đang xử lý';
+            }
+          }
+        }
+
+        const ccDisplay = t.cc
+          ? `<div class="text-xs text-gray-400 mt-1 truncate max-w-xs" title="${t.cc}">
+               <i class="fa-solid fa-copy mr-1"></i>CC: ${t.cc}
+             </div>` : '';
+
+        const zaloBtn = t.status === 'Đã xong' ? '' :
+          `<button onclick="sendZaloById('${t.id}')"
+                   class="text-blue-500 hover:bg-blue-100 p-2 rounded transition"
+                   title="Copy & mở Zalo">
+             <i class="fa-solid fa-comment-dots text-xl"></i>
+           </button>`;
+
+        html += `
+          <tr class="hover:bg-gray-50 border-b last:border-0">
+            <td class="p-3 text-center text-sm text-gray-500">${idx+1}</td>
+            <td class="p-3 text-sm text-gray-700">${t.soVB || ''}</td>
+            <td class="p-3 text-sm text-gray-700">${t.coQuan || ''}</td>
+            <td class="p-3 font-medium text-gray-900">${t.name || ''}</td>
+            <td class="p-3 text-sm text-gray-500">
+              <div class="font-bold text-gray-700">${t.assignee || ''}</div>
+              <div class="text-xs text-blue-600">${t.email || ''}</div>
+              ${ccDisplay}
+            </td>
+            <td class="p-3 text-sm text-gray-500">${t.deadline || ''}</td>
+            <td class="p-3 text-center">
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeClass}">
+                ${statusText}
+              </span>
+            </td>
+            <td class="p-3 text-right space-x-1">
+              ${zaloBtn}
+              <button onclick="editItem('${t.id}')" class="text-indigo-600 hover:bg-indigo-100 p-2 rounded transition" title="Sửa">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              ${t.status !== 'Đã xong' ? `
+                <button onclick="doneTask('${t.id}')" class="text-green-600 hover:bg-green-100 p-2 rounded transition" title="Hoàn thành">
+                  <i class="fa-solid fa-check"></i>
+                </button>` : ''}
+              <button onclick="delTask('${t.id}')" class="text-red-500 hover:bg-red-100 p-2 rounded transition" title="Xóa">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          </tr>`;
+      });
+
+      list.innerHTML = html;
+      updateStats(sorted.length, doing, pending, done);
+    }
+
+    
+    function sendZaloById(id) {
+      const t = globalTasks.find(x => String(x.id) === String(id));
+      if (!t) return;
+
+      const emp = globalEmployees.find(e => e[0] === t.assignee);
+      let phone = emp ? (emp[3] || '') : '';
+      if (!phone) {
+        alert('Nhân viên ' + (t.assignee || '') + ' chưa có SĐT trong danh sách nhân viên!');
+        return;
+      }
+
+      phone = phone.toString().trim();
+      if (!phone.startsWith('0') && !phone.startsWith('84')) phone = '0' + phone;
+
+      const msgLines = [
+        '[NHẮC VIỆC VĂN BẢN]',
+        t.assignee ? `Kính gửi: ${t.assignee}` : '',
+        `Văn bản / nhiệm vụ: ${t.name || ''}`,
+        t.soVB ? `Số văn bản: ${t.soVB}` : '',
+        t.coQuan ? `Cơ quan ban hành: ${t.coQuan}` : '',
+        t.deadline ? `Hạn xử lý: ${t.deadline}` : '',
+        '',
+        'Văn bản / nhiệm vụ sắp đến hạn (hoặc đã quá hạn), đề nghị bạn xử lý gấp. Xin cảm ơn!'
+      ].filter(Boolean);
+
+      const msg = msgLines.join('\n');
+
+      navigator.clipboard.writeText(msg).then(function () {
+        showToast();
+        const zaloUrl = 'https://zalo.me/' + encodeURIComponent(phone);
+        window.open(zaloUrl, '_blank');
+      }).catch(function (err) {
+        alert('Không copy được nội dung sang clipboard. Lỗi: ' + err);
+      });
+    }
+
+    function showToast() {
+      const x = document.getElementById('toast');
+      if (!x) return;
+      x.className = 'show';
+      setTimeout(function(){ x.className = x.className.replace('show',''); }, 3000);
+    }
+
+    
+    function updateStats(total, doing, pending, done) {
+      document.getElementById('statTotal').innerText = total;
+      document.getElementById('statDoing').innerText = doing;
+      document.getElementById('statPending').innerText = pending;
+      document.getElementById('statDone').innerText = done;
+
+      document.getElementById('reportTotalTasks').innerText = total;
+      document.getElementById('reportDone').innerText = done;
+      document.getElementById('reportWarning').innerText = pending;
+    }
+
+    function applyFilter() {
+      const fKeyword = document.getElementById('filterKeyword').value.trim().toLowerCase();
+      const fStart = document.getElementById('filterStart').value;
+      const fEnd = document.getElementById('filterEnd').value;
+      const fAssignee = document.getElementById('filterAssignee').value;
+      const fStatus = document.getElementById('filterStatus').value;
+
+      const today = new Date();
+      today.setHours(0,0,0,0);
+
+      const filtered = globalTasks.filter(t => {
+        const d = t.deadline ? new Date(t.deadline) : null;
+        if (d) d.setHours(0,0,0,0);
+        const days = d ? Math.ceil((d - today)/(1000*60*60*24)) : null;
+
+        if (fKeyword) {
+          const haystack = ((t.name||'') + ' ' + (t.soVB||'') + ' ' + (t.coQuan||'') + ' ' + (t.assignee||'') + ' ' + (t.email||'')).toLowerCase();
+          if (!haystack.includes(fKeyword)) return false;
+        }
+        if (fStart && d && d < new Date(fStart)) return false;
+        if (fEnd && d && d > new Date(fEnd)) return false;
+        if (fAssignee !== 'ALL' && t.assignee !== fAssignee) return false;
+
+        if (fStatus !== 'ALL') {
+          if (fStatus === 'DONE' && t.status !== 'Đã xong') return false;
+          if (t.status !== 'Đã xong') {
+            if (fStatus === 'LATE' && !(days !== null && days < 0)) return false;
+            if (fStatus === 'URGENT' && !(days !== null && days <= 2 && days >= 0)) return false;
+            if (fStatus === 'DOING' && !(days !== null && days >= 0)) return false;
+          } else if (fStatus !== 'DONE') return false;
+        }
+        return true;
+      });
+
+      renderTableUI(filtered);
+    }
+
+    function resetFilter() {
+      document.getElementById('filterKeyword').value = '';
+      document.getElementById('filterStart').value = '';
+      document.getElementById('filterEnd').value = '';
+      document.getElementById('filterAssignee').value = 'ALL';
+      document.getElementById('filterStatus').value = 'ALL';
+      renderTableUI(globalTasks);
+    }
+
+    function autoFillInfo() {
+      const s = document.getElementById('inpSelectEmp');
+      const e = document.getElementById('inpEmail');
+      const p = document.getElementById('inpPhone');
+      const o = s.options[s.selectedIndex];
+      if (o && o.value) {
+        e.value = o.dataset.email || '';
+        p.value = o.dataset.phone || '';
+      } else {
+        e.value = '';
+        p.value = '';
+      }
+    }
+
+    
+    function toggleCCMenu() {
+      document.getElementById('ccDropdownContent').classList.toggle('show');
+    }
+
+    window.onclick = function(e) {
+      if (!e.target.matches('.multiselect-btn') &&
+          !e.target.closest('.multiselect-btn') &&
+          !e.target.closest('.multiselect-content')) {
+        const ds = document.getElementsByClassName('multiselect-content');
+        for (let i = 0; i < ds.length; i++) {
+          ds[i].classList.remove('show');
+        }
+      }
+    };
+
+    function updateCCLabel() {
+      const cbs = document.querySelectorAll('.cc-checkbox:checked');
+      const lbl = document.getElementById('ccLabel');
+      if (cbs.length === 0) {
+        lbl.innerText = '-- Chọn người để CC --';
+        lbl.classList.add('text-gray-500', 'italic');
+        lbl.classList.remove('text-gray-800', 'font-semibold');
+      } else {
+        const names = Array.from(cbs).map(cb => cb.dataset.name);
+        lbl.innerText = names.length <= 2 ? names.join(', ') : 'Đã chọn ' + names.length + ' người...';
+        lbl.classList.remove('text-gray-500', 'italic');
+        lbl.classList.add('text-gray-800', 'font-semibold');
+      }
+    }
+
+    
+    function openModal() {
+      resetForm();
+      document.getElementById('modalTitle').innerText = 'Thêm công việc mới';
+      toggleModal(true);
+    }
+
+    function toggleModal(show) {
+      const m = document.getElementById('modal');
+      if (show) {
+        m.classList.remove('hidden');
+        m.classList.add('modal-active');
+      } else {
+        m.classList.add('hidden');
+        m.classList.remove('modal-active');
+      }
+    }
+
+    function resetForm() {
+      document.getElementById('inpId').value = '';
+      document.getElementById('inpName').value = '';
+      document.getElementById('inpSoVB').value = '';
+      document.getElementById('inpCoQuan').value = '';
+      document.getElementById('inpSelectEmp').value = '';
+      document.getElementById('inpEmail').value = '';
+      document.getElementById('inpDeadline').value = '';
+      document.querySelectorAll('.cc-checkbox').forEach(cb => cb.checked = false);
+      updateCCLabel();
+    }
+
+    function editItem(id) {
+      const t = globalTasks.find(x => String(x.id) === String(id));
+      if (!t) return;
+
+      document.getElementById('modalTitle').innerText = 'Cập nhật công việc';
+      document.getElementById('inpId').value = t.id || '';
+      document.getElementById('inpName').value = t.name || '';
+      document.getElementById('inpSoVB').value = t.soVB || '';
+      document.getElementById('inpCoQuan').value = t.coQuan || '';
+      document.getElementById('inpDeadline').value = t.deadline || '';
+      document.getElementById('inpSelectEmp').value = t.assignee || '';
+      document.getElementById('inpEmail').value = t.email || '';
+
+      const selectedCC = t.cc ? t.cc.split(',') : [];
+      document.querySelectorAll('.cc-checkbox').forEach(cb => {
+        cb.checked = selectedCC.some(s => s.trim() === cb.value);
+      });
+      updateCCLabel();
+      toggleModal(true);
+    }
+
+    function saveTask() {
+      const sel = document.getElementById('inpSelectEmp');
+      const ccChecked = document.querySelectorAll('.cc-checkbox:checked');
+      const cc = Array.from(ccChecked).map(cb => cb.value).join(',');
+
+      const t = {
+        id: document.getElementById('inpId').value,
+        name: document.getElementById('inpName').value.trim(),
+        soVB: document.getElementById('inpSoVB').value.trim(),
+        coQuan: document.getElementById('inpCoQuan').value.trim(),
+        assignee: sel.value,
+        email: document.getElementById('inpEmail').value.trim(),
+        deadline: document.getElementById('inpDeadline').value,
+        cc: cc
+      };
+
+      if (!t.name || !t.assignee || !t.deadline) {
+        alert('Vui lòng nhập đủ: Tên công việc, Người chịu trách nhiệm, Hạn chót.');
+        return;
+      }
+
+      toggleModal(false);
+      document.getElementById('list').innerHTML =
+        '<tr><td colspan="8" class="text-center p-8 text-gray-400">Đang lưu...</td></tr>';
+
+      if (t.id) google.script.run.withSuccessHandler(loadData).updateTask(t);
+      else google.script.run.withSuccessHandler(loadData).addTask(t);
+    }
+
+    function doneTask(id) {
+      google.script.run.withSuccessHandler(loadData).completeTask(id);
+    }
+
+    function delTask(id) {
+      if (confirm('Xóa việc này?')) {
+        google.script.run.withSuccessHandler(loadData).deleteTask(id);
+      }
+    }
+
+    
+    function scanEmail() {
+      const b = document.getElementById('btnScan');
+      const old = b.innerHTML;
+      b.innerHTML = '⏳ Đang gửi...';
+      b.disabled = true;
+      google.script.run.withSuccessHandler(function(c){
+        alert('✅ Đã gửi ' + c + ' email!');
+        b.innerHTML = old;
+        b.disabled = false;
+      }).sendReminders();
+    }
+
+    function exportExcel() {
+      if (!currentFilteredTasks || currentFilteredTasks.length === 0) {
+        alert('Không có dữ liệu để xuất.');
+        return;
+      }
+
+      let csv = 'Số văn bản,Cơ quan ban hành,Công việc,Người làm,Email,Hạn chót,Trạng thái,CC\n';
+      currentFilteredTasks.forEach(t => {
+        const d = t.deadline ? new Date(t.deadline) : null;
+        const today = new Date(); today.setHours(0,0,0,0);
+        const days = d ? Math.ceil((d - today)/(1000*60*60*24)) : null;
+
+        let st;
+        if (t.status === 'Đã xong') st = 'Hoàn thành';
+        else if (days !== null && days < 0) st = 'Quá hạn';
+        else if (days !== null && days <= 2) st = 'Gần hết hạn';
+        else st = 'Đang xử lý';
+
+        const q = x => '"' + (x || '').toString().replace(/"/g,'""') + '"';
+        csv += [q(t.soVB), q(t.coQuan), q(t.name), q(t.assignee),
+                q(t.email), q(t.deadline), q(st), q(t.cc)].join(',') + '\n';
+      });
+
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'BaoCao_NhacHanVB.csv';
+      document.body.appendChild(link);
+      link.click();
+    }
+
+    
+    function switchView(view) {
+      const views = {
+        tasks: document.getElementById('viewTasks'),
+        calendar: document.getElementById('viewCalendar'),
+        report: document.getElementById('viewReport'),
+        config: document.getElementById('viewConfig')
+      };
+      const navs = {
+        tasks: document.getElementById('navTasks'),
+        calendar: document.getElementById('navCalendar'),
+        report: document.getElementById('navReport'),
+        config: document.getElementById('navConfig')
+      };
+
+      Object.values(views).forEach(v => v.classList.add('hidden'));
+      Object.values(navs).forEach(n => {
+        n.classList.remove('bg-indigo-50','text-indigo-600','font-semibold');
+        n.classList.add('hover:bg-gray-50','text-gray-600');
+      });
+
+      if (views[view]) views[view].classList.remove('hidden');
+      if (navs[view]) {
+        navs[view].classList.add('bg-indigo-50','text-indigo-600','font-semibold');
+        navs[view].classList.remove('hover:bg-gray-50','text-gray-600');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    
+    function changeMonth(delta) {
+      if (typeof calendarMonth !== 'number' || typeof calendarYear !== 'number') {
+        const today = new Date();
+        calendarMonth = today.getMonth();
+        calendarYear = today.getFullYear();
+      }
+      calendarMonth += delta;
+      if (calendarMonth < 0) { calendarMonth = 11; calendarYear--; }
+      if (calendarMonth > 11) { calendarMonth = 0; calendarYear++; }
+      renderCalendar(globalTasks);
+    }
+
+    function renderCalendar(tasks) {
+      const label = document.getElementById('calendarMonthLabel');
+      const body = document.getElementById('calendarList');
+      if (!label || !body) return;
+
+      if (typeof calendarMonth !== 'number' || typeof calendarYear !== 'number') {
+        const today = new Date();
+        calendarMonth = today.getMonth();
+        calendarYear = today.getFullYear();
+      }
+
+      label.textContent = 'Tháng ' + (calendarMonth+1) + '/' + calendarYear;
+
+      if (!tasks || tasks.length === 0) {
+        body.innerHTML = '<div class="p-6 text-center text-gray-400 text-sm">Chưa có công việc nào.</div>';
+        return;
+      }
+
+      const groups = {};
+      tasks.forEach(t => {
+        if (!t.deadline) return;
+        const d = new Date(t.deadline);
+        if (isNaN(d)) return;
+        if (d.getMonth() !== calendarMonth || d.getFullYear() !== calendarYear) return;
+        const day = d.getDate();
+        if (!groups[day]) groups[day] = [];
+        groups[day].push(t);
+      });
+
+      const days = Object.keys(groups).map(n => parseInt(n,10)).sort((a,b)=>a-b);
+      if (days.length === 0) {
+        body.innerHTML = '<div class="p-6 text-center text-gray-400 text-sm">Không có công việc nào trong tháng này.</div>';
+        return;
+      }
+
+      let html = '';
+      days.forEach(day => {
+        const dateObj = new Date(calendarYear, calendarMonth, day);
+        const labelDate = dateObj.toLocaleDateString('vi-VN', {
+          weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric'
+        });
+
+        html += `
+          <div class="p-4 border-b border-gray-100 last:border-0">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center">
+                <span class="text-sm font-bold text-indigo-700">${day}</span>
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-gray-500 uppercase">Ngày</div>
+                <div class="text-sm font-bold text-gray-800">${labelDate}</div>
+                <div class="text-[11px] text-gray-400">${groups[day].length} công việc</div>
+              </div>
+            </div>
+            <div class="space-y-2">`;
+
+        groups[day].forEach(t => {
+          const status = t.status === 'Đã xong' ? 'Hoàn thành' : 'Đang xử lý';
+          const statusColor = t.status === 'Đã xong'
+            ? 'bg-emerald-100 text-emerald-700'
+            : 'bg-sky-100 text-sky-700';
+
+          html += `
+            <div class="border border-gray-100 rounded-lg px-3 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <div class="font-semibold text-gray-800 text-sm">${t.name || ''}</div>
+                <div class="text-xs text-gray-500">
+                  ${t.soVB ? ('Số VB: <span class="font-medium text-gray-700">' + t.soVB + '</span> · ') : ''}
+                  ${t.coQuan ? ('Cơ quan: <span class="font-medium text-gray-700">' + t.coQuan + '</span>') : ''}
+                </div>
+                <div class="text-xs text-gray-500 mt-1">
+                  Người phụ trách: <span class="font-medium text-gray-800">${t.assignee || ''}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-1 rounded-full text-[11px] font-semibold ${statusColor}">
+                  ${status}
+                </span>
+                <button onclick="editItem('${t.id}')" class="text-indigo-600 hover:bg-indigo-50 px-2 py-1 rounded text-xs">
+                  <i class="fa-solid fa-pen"></i> Sửa
+                </button>
+              </div>
+            </div>`;
+        });
+
+        html += '</div></div>';
+      });
+
+      body.innerHTML = html;
+    }
+
+    // ========== REPORT ==========
+    function renderReport(tasks) {
+      reportData.tasks = tasks || [];
+      initReportFilters();
+      updateStatusChartForCurrentFilter();
+    }
+
+    function initReportFilters() {
+      const scopeSel = document.getElementById('reportScope');
+      const filterSel = document.getElementById('reportFilter');
+      if (!scopeSel || !filterSel) return;
+
+      if (!scopeSel._initialized) {
+        scopeSel._initialized = true;
+        scopeSel.addEventListener('change', onReportFilterChange);
+        filterSel.addEventListener('change', onReportFilterChange);
+      }
+      onReportFilterChange();
+    }
+
+    function onReportFilterChange() {
+      const scopeSel = document.getElementById('reportScope');
+      const filterSel = document.getElementById('reportFilter');
+      if (!scopeSel || !filterSel) return;
+
+      const scope = scopeSel.value;
+      filterSel.innerHTML = '';
+
+      if (scope === 'ALL') {
+        filterSel.classList.add('hidden');
+      } else if (scope === 'ASSIGNEE') {
+        filterSel.classList.remove('hidden');
+        const setNames = new Set();
+        reportData.tasks.forEach(t => { if (t.assignee) setNames.add(t.assignee); });
+        Array.from(setNames).sort().forEach(name => {
+          const op = document.createElement('option');
+          op.value = name;
+          op.textContent = name;
+          filterSel.appendChild(op);
+        });
+      } else if (scope === 'DEPT') {
+        filterSel.classList.remove('hidden');
+        const deptSet = new Set();
+        globalEmployees.forEach(e => { if (e[1]) deptSet.add(e[1]); });
+        Array.from(deptSet).sort().forEach(dept => {
+          const op = document.createElement('option');
+          op.value = dept;
+          op.textContent = dept;
+          filterSel.appendChild(op);
+        });
+      }
+
+      updateStatusChartForCurrentFilter();
+    }
+
+    function updateStatusChartForCurrentFilter() {
+      const scopeSel = document.getElementById('reportScope');
+      const filterSel = document.getElementById('reportFilter');
+      if (!scopeSel || !filterSel) return;
+
+      const scope = scopeSel.value;
+      const filter = filterSel.value;
+      let subset = reportData.tasks || [];
+
+      const today = new Date();
+      today.setHours(0,0,0,0);
+
+      if (scope === 'ASSIGNEE' && filter) {
+        subset = subset.filter(t => t.assignee === filter);
+      } else if (scope === 'DEPT' && filter) {
+        subset = subset.filter(t => {
+          const info = empMap[t.assignee];
+          const dept = info ? info.dept : '';
+          return dept === filter;
+        });
+      }
+
+      let done = 0, late = 0, urgent = 0, doing = 0;
+      subset.forEach(t => {
+        const d = t.deadline ? new Date(t.deadline) : null;
+        if (d) d.setHours(0,0,0,0);
+        const days = d ? Math.ceil((d - today)/(1000*60*60*24)) : null;
+
+        if (t.status === 'Đã xong') done++;
+        else {
+          if (days !== null && days < 0) late++;
+          else if (days !== null && days <= 2) urgent++;
+          else doing++;
+        }
+      });
+
+      const ctx = document.getElementById('statusChart').getContext('2d');
+      const labels = ['Hoàn thành', 'Đang xử lý', 'Gần hết hạn', 'Quá hạn'];
+      const data = [done, doing, urgent, late];
+
+      if (statusChart) {
+        statusChart.data.datasets[0].data = data;
+        statusChart.update();
+      } else {
+        statusChart = new Chart(ctx, {
+          type: 'pie',
+          data: {
+            labels: labels,
+            datasets: [{
+              data: data,
+              backgroundColor: ['#10B981', '#0EA5E9', '#FBBF24', '#F97373']
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { font: { size: 11 } } }
+            }
+          }
+        });
+      }
+    }
+  </script>
+
+
+</body></html>
